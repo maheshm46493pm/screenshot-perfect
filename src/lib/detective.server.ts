@@ -226,7 +226,7 @@ export async function findMatches(admin: Admin, itemId: string): Promise<number>
           lost_user_id: lost.user_id,
           found_user_id: found.user_id,
           score,
-          reasons: result.reasons.slice(0, 4) as Json,
+          reasons: result.reasons.slice(0, 4),
         },
         { onConflict: "lost_item_id,found_item_id", ignoreDuplicates: true },
       )
