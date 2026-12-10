@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Matching and claim writes go through server functions in `src/lib/detective.functions.ts` (logic in `detective.server.ts`); the browser never writes `matches` or `notifications` rows. Why: they touch other users' data, which RLS hides from the browser.
+- Visibility rules for matches (contact details, photos, allowed actions) live in `src/lib/match-rules.ts` and are covered by `src/test/match-rules.test.ts`. Why: one tested place for privacy rules.
+- Item photos stay in the private `item-images` bucket under `<user id>/`; show them through signed URLs only. Why: found-item photos can contain personal details.
+- The admin role is never assignable from sign-up metadata; the signup trigger only accepts student or faculty. Why: prevents self-promotion.
+- AI calls use `streamResponse` with strict JSON schemas, read to the end on the server. Why: buffered calls can outlast the request timeout.
+- Signed-in pages live under `src/routes/_authenticated/` and load their data with `useQuery` on the browser client (the layout is `ssr: false`). Why: the session is only available in the browser.
